@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guía Interactiva · 2.1 Documentación BI con IA · IEFPI</title>
+<meta name="description" content="Guía interactiva del Subtema 2.1 del Diplomado 023-26 IEFPI: Documentación y cronogramas con IA para proyectos de Business Intelligence." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   PALETA IEFPI — consistente con manual M5U2 y guías M4
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --azul: #1F4E79;
+  --azul-dk: #0F2A55;
+  --azul-deep: #081B3D;
+  --mid: #2E75B6;
+  --ltblue: #D5E3F0;
+  --cream: #EBF3FA;
+  --paper: #F4EEE2;
+  --paper-warm: #F8F2E4;
+  --green: #E2EFDA;
+  --green-dk: #385723;
+  --green-deep: #1F3D14;
+  --amber: #FFF2CC;
+  --amber-dk: #B5641E;
+  --amber-deep: #7A4310;
+  --red-bg: #FCE4DC;
+  --red-dk: #9C2B22;
+  --accent: #C8923D;
+  --accent-dk: #A06E1F;
+  --grey: #5F5E5A;
+  --border: #BDD0E0;
+  --purple: #5B4A8A;
+  --purple-bg: #ECE5F5;
+  --ink: #1A1B1E;
+  --ink-soft: #4A4D55;
+  --white: #FFFFFF;
+  --max-w: 1180px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 10%, rgba(31, 78, 121, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(200, 146, 61, 0.04) 0%, transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(31, 78, 121, 0.03) 0%, transparent 55%),
+    #FAFAF7;
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TOPBAR INSTITUCIONAL
+   ═══════════════════════════════════════════════════════════════ */
+.topbar {
+  background: linear-gradient(135deg, var(--azul-dk) 0%, var(--azul-deep) 100%);
+  color: var(--white);
+  padding: 14px 0;
+  border-bottom: 3px solid var(--accent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px rgba(15, 42, 85, 0.15);
+}
+.topbar-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.topbar-logo {
+  height: 38px;
+  width: auto;
+  background: var(--white);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.topbar-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.topbar-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.topbar-title {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--white);
+}
+.topbar-cta {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+}
+.topbar-cta a {
+  color: var(--ltblue);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+.topbar-cta a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+}
+.topbar-cta a.primary {
+  background: var(--accent);
+  color: var(--azul-dk);
+  font-weight: 600;
+}
+.topbar-cta a.primary:hover {
+  background: #D9A655;
+  color: var(--azul-deep);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════════════════════════ */
+.hero {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 80px 32px 56px;
+  position: relative;
+}
+.hero::before {
+  content: "2.1";
+  position: absolute;
+  top: 40px;
+  right: 32px;
+  font-family: 'Fraunces', serif;
+  font-size: 280px;
+  font-weight: 300;
+  color: var(--azul-dk);
+  opacity: 0.04;
+  line-height: 1;
+  pointer-events: none;
+  letter-spacing: -0.05em;
+}
+.hero-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--accent-dk);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.hero-eyebrow::after {
+  content: "";
+  flex: 0 0 80px;
+  height: 1px;
+  background: var(--accent);
+}
+.hero-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--azul-dk);
+  margin-bottom: 28px;
+  max-width: 900px;
+}
+.hero-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-dk);
+}
+.hero-lead {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 760px;
+  letter-spacing: -0.005em;
+}
+.hero-meta {
+  display: flex;
+  gap: 32px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.hero-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hero-meta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.hero-meta-value {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--azul-dk);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   NAV LATERAL Y LAYOUT
+   ═══════════════════════════════════════════════════════════════ */
+.main {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px 80px;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.sidenav {
+  position: sticky;
+  top: 100px;
+  padding-top: 32px;
+}
+.sidenav-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--accent-dk);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.sidenav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sidenav-list a {
+  display: block;
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-left: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+.sidenav-list a:hover {
+  color: var(--azul-dk);
+  border-left-color: var(--accent);
+  background: rgba(200, 146, 61, 0.05);
+}
+.sidenav-list a.active {
+  color: var(--azul-dk);
+  border-left-color: var(--azul-dk);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .main { grid-template-columns: 1fr; }
+  .sidenav { display: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SECCIONES
+   ═══════════════════════════════════════════════════════════════ */
+.section {
+  margin-bottom: 80px;
+  scroll-margin-top: 100px;
+}
+.section-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--accent-dk);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+}
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--azul-dk);
+  margin-bottom: 12px;
+}
+.section-lead {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(17px, 1.8vw, 20px);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 720px;
+  margin-bottom: 32px;
+  letter-spacing: -0.005em;
+}
+
+h3.subsection {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin-top: 40px;
+  margin-bottom: 14px;
+  letter-spacing: -0.015em;
+}
+h4.minor {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin-top: 24px;
+  margin-bottom: 10px;
+  letter-spacing: -0.005em;
+}
+
+p {
+  margin-bottom: 16px;
+  text-align: justify;
+  hyphens: auto;
+}
+p strong { color: var(--azul-dk); font-weight: 600; }
+em.accent { color: var(--accent-dk); font-style: italic; font-weight: 500; }
+
+ul, ol {
+  margin: 0 0 20px 24px;
+}
+ul li, ol li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+ul li::marker { color: var(--accent); }
+
+/* ═══════════════════════════════════════════════════════════════
+   CAJAS SEMÁNTICAS (mismas que el manual)
+   ═══════════════════════════════════════════════════════════════ */
+.callout {
+  background: var(--paper);
+  border-left: 5px solid var(--accent);
+  padding: 22px 28px;
+  margin: 24px 0;
+  border-radius: 0 6px 6px 0;
+}
+.callout-title {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--azul-dk);
+  letter-spacing: 0.01em;
+  margin-bottom: 10px;
+}
+.callout p { margin-bottom: 10px; }
+.callout p:last-child { margin-bottom: 0; }
+
+.concept {
+  background: var(--ltblue);
+  border-left: 5px solid var(--azul);
+  padding: 22px 28px;
+  margin: 24px 0;
+  border-radius: 0 6px 6px 0;
+}
+.concept .callout-title { color: var(--azul-deep); }
+
+.note {
+  background: var(--green);
+  border-left: 5px solid var(--green-dk);
+  padding: 22px 28px;
+  margin: 24px 0;
+  border-radius: 0 6px 6px 0;
+}
+.note .callout-title { color: var(--green-deep); }
+
+.warn {
+  background: var(--amber);
+  border-left: 5px solid var(--amber-dk);
+  padding: 22px 28px;
+  margin: 24px 0;
+  border-radius: 0 6px 6px 0;
+}
+.warn .callout-title { color: var(--amber-deep); }
+
+.error {
+  background: var(--red-bg);
+  border-left: 5px solid var(--red-dk);
+  padding: 22px 28px;
+  margin: 24px 0;
+  border-radius: 0 6px 6px 0;
+}
+.error .callout-title { color: var(--red-dk); }
+
+/* ═══════════════════════════════════════════════════════════════
+   TABLAS
+   ═══════════════════════════════════════════════════════════════ */
+.tbl-wrap { overflow-x: auto; margin: 24px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--white);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+thead th {
+  background: var(--azul-dk);
+  color: var(--white);
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: var(--paper-warm); }
+tbody tr:last-child td { border-bottom: none; }
+td strong { color: var(--azul-dk); }
+td code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  background: var(--cream);
+  padding: 1px 6px;
+  border-radius: 3px;
+  color: var(--azul-deep);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   PROMPT BOXES (callouts azul oscuro)
+   ═══════════════════════════════════════════════════════════════ */
+.prompt-box {
+  background: linear-gradient(135deg, var(--azul-dk) 0%, var(--azul-deep) 100%);
+  color: var(--ltblue);
+  padding: 28px 32px;
+  margin: 24px 0;
+  border-radius: 8px;
+  border-left: 5px solid var(--accent);
+  position: relative;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  box-shadow: 0 4px 20px rgba(15, 42, 85, 0.15);
+}
+.prompt-box::before {
+  content: "PROMPT";
+  position: absolute;
+  top: -10px;
+  right: 24px;
+  background: var(--accent);
+  color: var(--azul-dk);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  padding: 4px 12px;
+  border-radius: 3px;
+}
+.prompt-title {
+  font-family: 'Inter Tight', sans-serif;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(200, 146, 61, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.prompt-copy-btn {
+  background: rgba(200, 146, 61, 0.15);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 6px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.prompt-copy-btn:hover {
+  background: var(--accent);
+  color: var(--azul-dk);
+}
+.prompt-copy-btn.copied {
+  background: var(--green-dk);
+  border-color: var(--green-dk);
+  color: var(--white);
+}
+.prompt-body { white-space: pre-wrap; }
+.prompt-label {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FÓRMULA / BIG NUMBER
+   ═══════════════════════════════════════════════════════════════ */
+.bignum {
+  background: linear-gradient(135deg, var(--azul-dk) 0%, var(--azul-deep) 100%);
+  color: var(--white);
+  padding: 32px;
+  border-radius: 8px;
+  margin: 24px 0;
+  text-align: center;
+  position: relative;
+  border-left: 5px solid var(--accent);
+}
+.bignum-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.bignum-value {
+  font-family: 'Fraunces', serif;
+  font-size: 56px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.bignum-context {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 14px;
+  color: var(--ltblue);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   EJERCICIOS INTERACTIVOS
+   ═══════════════════════════════════════════════════════════════ */
+.exercise {
+  background: var(--white);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  padding: 28px 32px;
+  margin: 32px 0;
+  position: relative;
+  box-shadow: 0 4px 24px rgba(200, 146, 61, 0.08);
+}
+.exercise::before {
+  content: "EJERCICIO";
+  position: absolute;
+  top: -12px;
+  left: 24px;
+  background: var(--accent);
+  color: var(--azul-dk);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  padding: 4px 14px;
+  border-radius: 3px;
+}
+.exercise-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--accent-dk);
+  letter-spacing: 0.16em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.exercise-title {
+  font-family: 'Fraunces', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--azul-dk);
+  margin-bottom: 14px;
+  letter-spacing: -0.015em;
+}
+.exercise-instructions {
+  background: var(--cream);
+  border-left: 3px solid var(--azul);
+  padding: 14px 18px;
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.exercise-instructions strong { color: var(--azul-dk); }
+
+.exercise textarea, .exercise input[type="text"] {
+  width: 100%;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  padding: 14px 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  background: var(--paper-warm);
+  color: var(--ink);
+  resize: vertical;
+  line-height: 1.6;
+  transition: border-color 0.2s ease;
+}
+.exercise textarea:focus, .exercise input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--white);
+}
+
+.exercise-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.btn {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: all 0.2s ease;
+}
+.btn-primary {
+  background: var(--azul-dk);
+  color: var(--white);
+}
+.btn-primary:hover {
+  background: var(--azul-deep);
+  transform: translateY(-1px);
+}
+.btn-secondary {
+  background: var(--accent);
+  color: var(--azul-dk);
+}
+.btn-secondary:hover {
+  background: #D9A655;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--azul-dk);
+  border: 1.5px solid var(--border);
+}
+.btn-ghost:hover {
+  background: var(--paper);
+  border-color: var(--azul);
+}
+
+.feedback-box {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  display: none;
+}
+.feedback-box.show { display: block; animation: slideIn 0.3s ease; }
+.feedback-box.success {
+  background: var(--green);
+  border-left: 4px solid var(--green-dk);
+  color: var(--green-deep);
+}
+.feedback-box.warning {
+  background: var(--amber);
+  border-left: 4px solid var(--amber-dk);
+  color: var(--amber-deep);
+}
+.feedback-box.info {
+  background: var(--ltblue);
+  border-left: 4px solid var(--azul);
+  color: var(--azul-deep);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CHECKLIST INTERACTIVA (anatomía del prompt)
+   ═══════════════════════════════════════════════════════════════ */
+.checklist {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin: 20px 0;
+}
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.checklist-item:last-child { border-bottom: none; }
+.checklist-item input[type="checkbox"] {
+  accent-color: var(--azul-dk);
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.checklist-item-text {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.checklist-item-text strong {
+  color: var(--azul-dk);
+  font-weight: 600;
+}
+.checklist-item.checked .checklist-item-text {
+  text-decoration: line-through;
+  color: var(--grey);
+}
+.checklist-progress {
+  background: var(--cream);
+  border-radius: 4px;
+  padding: 12px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: var(--azul-dk);
+  font-weight: 600;
+}
+.progress-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  margin: 0 16px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-dk));
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CRONOGRAMA INTERACTIVO (5 columnas editable)
+   ═══════════════════════════════════════════════════════════════ */
+.cronograma {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 24px 0;
+}
+.cronograma-toolbar {
+  background: var(--paper);
+  padding: 12px 18px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.cronograma-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+.cronograma-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.cronograma-table th {
+  background: var(--azul-dk);
+  color: var(--white);
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+}
+.cronograma-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.cronograma-table input,
+.cronograma-table select {
+  width: 100%;
+  border: 1px solid transparent;
+  padding: 6px 8px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  border-radius: 3px;
+}
+.cronograma-table input:focus,
+.cronograma-table select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--paper-warm);
+}
+.cronograma-table tr:nth-child(even) td { background: var(--paper-warm); }
+.estado-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+.estado-Pendiente { background: var(--cream); color: var(--azul-dk); }
+.estado-En-curso { background: var(--amber); color: var(--amber-deep); }
+.estado-Bloqueado { background: var(--red-bg); color: var(--red-dk); }
+.estado-Hecho { background: var(--green); color: var(--green-deep); }
+
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--red-dk);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 3px;
+  font-size: 14px;
+}
+.icon-btn:hover { background: var(--red-bg); }
+
+/* ═══════════════════════════════════════════════════════════════
+   GENERADOR DE ADR INTERACTIVO
+   ═══════════════════════════════════════════════════════════════ */
+.adr-builder {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin: 24px 0;
+}
+.adr-builder-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+@media (max-width: 700px) {
+  .adr-builder-fields { grid-template-columns: 1fr; }
+}
+.adr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.adr-field-full { grid-column: 1 / -1; }
+.adr-field label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--accent-dk);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.adr-field input, .adr-field textarea {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 14px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+  background: var(--paper-warm);
+  color: var(--ink);
+  resize: vertical;
+}
+.adr-field input:focus, .adr-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--white);
+}
+.adr-preview {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 20px 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.65;
+  margin-top: 16px;
+  display: none;
+  white-space: pre-wrap;
+  color: var(--azul-deep);
+}
+.adr-preview.show { display: block; }
+.adr-preview-title {
+  font-family: 'Inter Tight', sans-serif;
+  color: var(--azul-dk);
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   FOOTER INSTITUCIONAL
+   ═══════════════════════════════════════════════════════════════ */
+.footer {
+  background: var(--azul-deep);
+  color: var(--ltblue);
+  padding: 56px 0 32px;
+  border-top: 4px solid var(--accent);
+}
+.footer-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 40px;
+}
+@media (max-width: 700px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+.footer-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.footer-logo {
+  height: 56px;
+  background: var(--white);
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+.footer-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+.footer-brand-name {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.footer-brand-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+.footer-desc {
+  font-size: 13.5px;
+  color: var(--ltblue);
+  opacity: 0.85;
+  line-height: 1.6;
+  max-width: 360px;
+}
+.footer-section h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.footer-section ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.footer-section li {
+  margin-bottom: 8px;
+}
+.footer-section a {
+  color: var(--ltblue);
+  text-decoration: none;
+  font-size: 13.5px;
+  transition: color 0.2s ease;
+}
+.footer-section a:hover { color: var(--accent); }
+.footer-bottom {
+  border-top: 1px solid rgba(213, 227, 240, 0.15);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--ltblue);
+  opacity: 0.7;
+}
+.footer-bottom a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.footer-bottom a:hover { text-decoration: underline; }
+
+/* Detalles finales */
+::selection { background: var(--accent); color: var(--azul-dk); }
+
+@media (max-width: 700px) {
+  .hero { padding: 56px 24px 40px; }
+  .hero::before { font-size: 180px; top: 60px; }
+  .main { padding: 0 24px 60px; }
+  .section { margin-bottom: 56px; }
+  .callout, .concept, .note, .warn, .error { padding: 18px 20px; }
+  .exercise { padding: 24px 20px; }
+  .prompt-box { padding: 22px 20px; font-size: 12px; }
+  .topbar-cta a:not(.primary) { display: none; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     TOPBAR INSTITUCIONAL
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-brand">
+      <img class="topbar-logo" id="topbar-logo" alt="IEFPI" />
+      <div class="topbar-text">
+        <span class="topbar-eyebrow">Diplomado 023-26 · M5 · U2</span>
+        <span class="topbar-title">Guía Interactiva 2.1 · Documentación BI con IA</span>
+      </div>
+    </div>
+    <div class="topbar-cta">
+      <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">iefpi.com.mx</a>
+      <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener" class="primary">Inscríbete</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-eyebrow">Módulo 5 · Unidad 2 · Subtema 2.1</div>
+  <h1 class="hero-title">Documentación y cronogramas con <em>IA</em></h1>
+  <p class="hero-lead">
+    Cómo documentar un proyecto BI completo en sus tres capas —técnica, funcional, gobernanza— usando Claude como acelerador, y construyendo cronogramas mantenibles y bitácoras de decisión que un auditor pueda revisar en menos de 30 minutos.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Docente titular</span>
+      <span class="hero-meta-value">Mtro. José Luis Flores Compadre</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Semana</span>
+      <span class="hero-meta-value">15 · 27 de agosto de 2026</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Caso conductor</span>
+      <span class="hero-meta-value">Brillaq Cosmetics · Q3 2026</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="hero-meta-label">Tiempo estimado</span>
+      <span class="hero-meta-value">90 min asíncrono + 120 min Sync</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     MAIN (sidebar + content)
+     ═══════════════════════════════════════════════════════════════ -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <aside class="sidenav">
+    <div class="sidenav-title">En esta guía</div>
+    <ul class="sidenav-list" id="sidenav">
+      <li><a href="#detonadora" class="active">Pregunta detonadora</a></li>
+      <li><a href="#paradoja">La paradoja documental</a></li>
+      <li><a href="#tres-capas">Las tres capas</a></li>
+      <li><a href="#ia-cambia">IA cambia las reglas</a></li>
+      <li><a href="#siete-artefactos">7 artefactos mínimos</a></li>
+      <li><a href="#prompts">Arquitectura de prompts</a></li>
+      <li><a href="#charter">Ejercicio 1 · Charter</a></li>
+      <li><a href="#cronograma">Cronograma de 5 cols</a></li>
+      <li><a href="#cronograma-ej">Ejercicio 2 · Cronograma</a></li>
+      <li><a href="#adr">Bitácora ADR</a></li>
+      <li><a href="#adr-ej">Ejercicio 3 · ADR</a></li>
+      <li><a href="#nota-metodologica">Nota metodológica</a></li>
+      <li><a href="#manual-funcional">Manual funcional</a></li>
+      <li><a href="#errores">Errores comunes</a></li>
+      <li><a href="#sintesis">Síntesis</a></li>
+    </ul>
+  </aside>
+
+  <!-- CONTENIDO -->
+  <article>
+
+    <!-- ───── PREGUNTA DETONADORA ───── -->
+    <section id="detonadora" class="section">
+      <div class="section-eyebrow">Punto de partida</div>
+      <h2 class="section-title">La pregunta detonadora</h2>
+      <div class="callout">
+        <div class="callout-title">Imagínate este lunes a las 7:30 a.m.</div>
+        <p>Un analista BI que conoces se acaba de ir de la empresa. Te asignan tomar su lugar y mantener su dashboard estrella, el de ventas trimestrales. Abres su carpeta de Drive. Encuentras:</p>
+        <ul>
+          <li>Un archivo <code>.pbix</code> sin documentación.</li>
+          <li>Tres versiones de Excel con nombres como <em>"vfinal_v2_REAL.xlsx"</em>.</li>
+          <li>Cuatro correos con respuestas técnicas sin contexto.</li>
+          <li>Ninguna nota metodológica.</li>
+        </ul>
+        <p>¿Cuánto tiempo te tomará reconstruir el contexto? ¿Una semana? ¿Tres? ¿Cuál es el costo organizacional de ese vacío documental? <strong>La documentación no es un favor que le haces a la organización; es una póliza de seguro contra el momento en el que tú te vayas, te asciendan o te enfermes.</strong></p>
+      </div>
+    </section>
+
+    <!-- ───── PARADOJA ───── -->
+    <section id="paradoja" class="section">
+      <div class="section-eyebrow">2.1.1</div>
+      <h2 class="section-title">La paradoja documental del BI</h2>
+
+      <p>La documentación tiene mala fama en el mundo de la analítica de datos. Tres prejuicios la dañan crónicamente: (a) se percibe como un costo sin retorno visible, (b) se hace al final del proyecto cuando ya nadie tiene contexto fresco, y (c) la mayoría de los analistas no fueron formados para escribirla. El resultado es predecible: la mayoría de los proyectos BI viven con documentación escasa, desactualizada o inexistente.</p>
+
+      <div class="bignum">
+        <div class="bignum-label">Dato de mercado</div>
+        <div class="bignum-value">23%</div>
+        <div class="bignum-context">de las organizaciones medianas mantienen documentación BI actualizada<br/>— Forrester Research 2024</div>
+      </div>
+
+      <p>Pero la paradoja es esta: <strong>cuando la documentación no existe, los costos no desaparecen — se redistribuyen y se multiplican</strong>. Aparecen en el reentrenamiento del analista nuevo, en la auditoría que toma cinco semanas en lugar de dos días, en el dashboard que se rompe y nadie sabe por qué, en la decisión ejecutiva que se cuestiona por falta de trazabilidad. La documentación pobre transfiere el costo al futuro, donde es exponencialmente mayor.</p>
+    </section>
+
+    <!-- ───── TRES CAPAS ───── -->
+    <section id="tres-capas" class="section">
+      <div class="section-eyebrow">2.1.1 (cont.)</div>
+      <h2 class="section-title">Las tres capas de documentación BI</h2>
+      <p class="section-lead">
+        Un proyecto BI documentado profesionalmente cubre tres capas distintas con audiencias distintas. Cada capa es independiente y tiene su propio formato, lenguaje y propósito.
+      </p>
+
+      <div class="concept">
+        <div class="callout-title">(1) Documentación técnica</div>
+        <p><strong>Audiencia:</strong> Otros analistas y desarrolladores. <strong>Incluye:</strong> fuentes de datos, transformaciones, medidas DAX/SQL, lógica de actualización. <strong>Pregunta que responde:</strong> «¿qué hace y cómo?»</p>
+      </div>
+
+      <div class="concept">
+        <div class="callout-title">(2) Documentación funcional</div>
+        <p><strong>Audiencia:</strong> Usuarios de negocio (no técnicos). <strong>Incluye:</strong> qué pregunta responde cada dashboard, cómo interpretarlo, qué decisiones soporta, qué métricas significan qué. <strong>Pregunta que responde:</strong> «¿para qué y para quién?»</p>
+      </div>
+
+      <div class="concept">
+        <div class="callout-title">(3) Documentación de gobernanza</div>
+        <p><strong>Audiencia:</strong> Auditores, gerentes de área y comité de gobernanza. <strong>Incluye:</strong> decisiones tomadas, supuestos asumidos, riesgos identificados, accesos otorgados, fechas de revisión. <strong>Pregunta que responde:</strong> «¿quién decidió qué y cuándo?»</p>
+      </div>
+
+      <div class="warn">
+        <div class="callout-title">Una verdad incómoda sobre IA y documentación</div>
+        <p>La IA puede generar documentación que se ve impecable pero que es estructuralmente incorrecta. Es buena escribiendo bonito; es regular conservando exactitud. Por eso la regla profesional es: <strong>la IA escribe, tú firmas</strong>. Si firmas algo sin leerlo, tu firma es lo único que se castiga cuando algo falla. Esto vale tanto en BI como en cualquier producción profesional asistida por IA.</p>
+      </div>
+    </section>
+
+    <!-- ───── IA CAMBIA LAS REGLAS ───── -->
+    <section id="ia-cambia" class="section">
+      <div class="section-eyebrow">2.1.2</div>
+      <h2 class="section-title">Por qué la IA generativa cambia las reglas</h2>
+
+      <p>Hasta hace dos años, escribir documentación BI profesional consumía entre el <strong>8% y el 12% del tiempo total del proyecto</strong> (Forrester, 2024). La IA generativa —Claude particularmente, y Microsoft Copilot como herramienta complementaria— reduce ese porcentaje a entre <strong>2% y 4%</strong> sin sacrificar calidad. Pero no es magia: requiere disciplina en el uso.</p>
+
+      <p>La pregunta correcta no es <em>«¿puedo usar IA para documentar?»</em> sino <em>«¿cómo uso IA para documentar bien, rápido y mantenible?»</em>. La respuesta tiene tres componentes: prompts estructurados con plantillas verificables, flujos iterativos con revisión humana puntual, y documentación viva que se actualiza al ritmo del proyecto en lugar de morir al cierre del cuatrimestre.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 35%">Forma de documentar</th>
+              <th style="width: 25%">% tiempo del proyecto</th>
+              <th>Riesgo principal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Manual (pre-2024)</strong></td>
+              <td>8–12%</td>
+              <td>Se hace al final, cuando ya nadie recuerda el contexto.</td>
+            </tr>
+            <tr>
+              <td><strong>Con IA + disciplina</strong></td>
+              <td>2–4%</td>
+              <td>Firmar sin revisar; alucinaciones que parecen razonables.</td>
+            </tr>
+            <tr>
+              <td><strong>Con IA sin disciplina</strong></td>
+              <td>1–2%</td>
+              <td>Documentación bonita pero estructuralmente incorrecta.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ───── 7 ARTEFACTOS ───── -->
+    <section id="siete-artefactos" class="section">
+      <div class="section-eyebrow">2.1.3</div>
+      <h2 class="section-title">Los siete artefactos documentales mínimos</h2>
+      <p class="section-lead">Un proyecto BI documentado a nivel Semi-Senior tiene siete artefactos mínimos. Algunos los heredas del proyecto, otros los creas durante la ejecución, otros al cierre. Esta es la tabla de referencia que debe vivir en la carpeta raíz de cada proyecto.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 5%">#</th>
+              <th style="width: 35%">Artefacto</th>
+              <th style="width: 30%">Audiencia</th>
+              <th>Cuándo se crea</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td><strong>Charter del proyecto</strong> (1 página)</td><td>Sponsor, comité</td><td>Inicio</td></tr>
+            <tr><td><strong>2</strong></td><td><strong>Cronograma editable</strong> (Gantt ligero o Kanban)</td><td>Equipo, sponsor</td><td>Inicio + mantenimiento semanal</td></tr>
+            <tr><td><strong>3</strong></td><td><strong>Diccionario de datos y de medidas</strong></td><td>Analistas, auditores</td><td>Durante construcción</td></tr>
+            <tr><td><strong>4</strong></td><td><strong>Bitácora de decisiones</strong> (ADR ligero)</td><td>Equipo, auditores</td><td>Continuamente</td></tr>
+            <tr><td><strong>5</strong></td><td><strong>Manual funcional del dashboard</strong> (1–2 págs)</td><td>Usuarios de negocio</td><td>Antes de publicar</td></tr>
+            <tr><td><strong>6</strong></td><td><strong>Nota metodológica</strong> (7 elementos)</td><td>Auditores, comité</td><td>Al publicar</td></tr>
+            <tr><td><strong>7</strong></td><td><strong>Documento de traspaso</strong> y lecciones aprendidas</td><td>Próximo responsable</td><td>Al cierre o transición</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <div class="callout-title">Regla del auditor de 30 minutos</div>
+        <p>El estándar de oro para validar tu documentación BI es esta prueba mental: <em>«¿podría un auditor externo, sin contexto previo, entender el qué, el cómo y el porqué de este proyecto en menos de 30 minutos leyendo solo estos siete artefactos?»</em>. Si la respuesta es no, alguno está incompleto. Si es sí, tu proyecto es defendible ante cualquier revisión.</p>
+      </div>
+    </section>
+
+    <!-- ───── ARQUITECTURA DE PROMPTS ───── -->
+    <section id="prompts" class="section">
+      <div class="section-eyebrow">2.1.4</div>
+      <h2 class="section-title">La arquitectura de prompts para documentación</h2>
+      <p class="section-lead">Un prompt bien construido para documentación BI tiene cinco elementos no negociables. Sin ellos, la IA produce documentación genérica que no sirve. Con ellos, la IA produce documentación específica que casi parece escrita por ti.</p>
+
+      <h3 class="subsection">Los cinco elementos del prompt profesional</h3>
+
+      <div class="checklist">
+        <div class="checklist-progress">
+          <span>Elementos verificados</span>
+          <div class="progress-bar"><div class="progress-fill" id="anatomia-fill"></div></div>
+          <span id="anatomia-count">0 / 5</span>
+        </div>
+        <label class="checklist-item">
+          <input type="checkbox" class="anatomia-check" />
+          <span class="checklist-item-text"><strong>(1) Rol y experticia.</strong> «Eres un analista BI senior de una empresa mediana mexicana». Calibra el lenguaje y el nivel técnico.</span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" class="anatomia-check" />
+          <span class="checklist-item-text"><strong>(2) Contexto del proyecto.</strong> «Brillaq Cosmetics, tres canales, Q3 2026, brecha de $5.4M en Marketplace». La IA no inventa contexto que no tenga.</span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" class="anatomia-check" />
+          <span class="checklist-item-text"><strong>(3) Audiencia explícita.</strong> «Para un auditor sin contexto previo» vs. «Para el CFO» produce documentos muy distintos. Declárala siempre.</span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" class="anatomia-check" />
+          <span class="checklist-item-text"><strong>(4) Estructura solicitada.</strong> «Devuélveme un documento con cinco secciones: contexto, objetivo, alcance, supuestos, limitaciones». Sin estructura, la IA improvisa una.</span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" class="anatomia-check" />
+          <span class="checklist-item-text"><strong>(5) Datos de entrada.</strong> «Estos son los hechos: fuente A, medida B, resultado C». Sin datos, hay redacción bonita pero sin verdad anclada.</span>
+        </label>
+      </div>
+
+      <h3 class="subsection">Prompt 2.1.A — Charter del proyecto BI (Brillaq)</h3>
+      <p>Veamos cómo se construye el prompt para producir el Charter de Brillaq Cosmetics. El prompt es largo, pero la inversión vale: el output será específico, ejecutable y firmable. <strong>Cópialo, péstalo en Claude o Copilot y compara el output contra los criterios del Ejercicio 1.</strong></p>
+
+      <div class="prompt-box">
+        <div class="prompt-title">
+          <span>Prompt 2.1.A · Charter de proyecto BI</span>
+          <button class="prompt-copy-btn" data-target="prompt-charter">Copiar</button>
+        </div>
+        <div class="prompt-body" id="prompt-charter"><span class="prompt-label">ROL:</span> Eres un analista BI senior de una empresa de cosmética mediana en México. Necesito que escribas el Charter de proyecto (1 página, formato profesional) para la siguiente iniciativa.
+
+<span class="prompt-label">CONTEXTO:</span> Brillaq Cosmetics cerró Q3 2026 con ingresos de $184.6M MXN (+8.2% YoY) pero margen bruto consolidado de 42.1% vs plan de 44.1%. Una brecha de utilidad de $5.4M MXN se concentra en el canal Marketplace por aumento de comisión del 14% al 18%.
+
+<span class="prompt-label">PROYECTO:</span> Implementar un dashboard ejecutivo de margen por canal con frecuencia semanal, accesible al Comité Directivo, que permita detectar brechas como la de Q3 con al menos 4 semanas de anticipación.
+
+<span class="prompt-label">AUDIENCIA DEL CHARTER:</span> Comité Directivo de Brillaq (CEO, CFO, COO, CMO) que aprobará o no la inversión inicial estimada de USD 25,000.
+
+<span class="prompt-label">ESTRUCTURA DEL CHARTER:</span> Devuelve exactamente cinco secciones: (1) Propósito y resultados esperados; (2) Alcance dentro y fuera; (3) Stakeholders y roles RACI; (4) Cronograma de alto nivel con 4 hitos; (5) Supuestos y riesgos iniciales (3 de cada uno).
+
+<span class="prompt-label">REGLAS:</span> Lenguaje ejecutivo, en español de México. No inventes nombres de personas; usa cargos (Sponsor, PO, Data Steward, etc.). No inventes cifras; usa solo las del contexto. Máximo 500 palabras totales.</div>
+      </div>
+
+      <div class="note">
+        <div class="callout-title">Por qué este prompt funciona</div>
+        <p>Los cinco elementos están presentes: rol, contexto, audiencia explícita, estructura solicitada con cinco secciones y datos de entrada con las cifras reales. Las reglas finales son críticas: <em>«no inventes nombres»</em> y <em>«no inventes cifras»</em> son guardarraíles contra el alucinamiento típico de la IA cuando se le pide documentación. Sin ellos, la IA te dará nombres ficticios y cifras inventadas que parecen razonables pero no son las tuyas.</p>
+      </div>
+    </section>
+
+    <!-- ───── EJERCICIO 1 ───── -->
+    <section id="charter" class="section">
+      <div class="exercise">
+        <div class="exercise-num">Ejercicio práctico 1 · 20 min</div>
+        <h3 class="exercise-title">Construye y audita un Charter con Claude</h3>
+        <div class="exercise-instructions">
+          <strong>Instrucciones:</strong> (1) Copia el Prompt 2.1.A de arriba en Claude o Copilot. (2) Pega el output completo en el cuadro de abajo. (3) Aplica la rúbrica de los 5 elementos del prompt y los 5 elementos del Charter — el sistema te dará retroalimentación inmediata.
+        </div>
+
+        <textarea id="charter-output" rows="14" placeholder="Pega aquí el Charter que generó Claude o Copilot a partir del Prompt 2.1.A..."></textarea>
+
+        <div class="exercise-actions">
+          <button class="btn btn-primary" onclick="auditCharter()">Auditar Charter</button>
+          <button class="btn btn-ghost" onclick="clearCharter()">Limpiar</button>
+        </div>
+
+        <div class="feedback-box info" id="charter-feedback"></div>
+      </div>
+    </section>
+
+    <!-- ───── CRONOGRAMA ───── -->
+    <section id="cronograma" class="section">
+      <div class="section-eyebrow">2.1.5</div>
+      <h2 class="section-title">Cronograma BI mantenible (sin Microsoft Project)</h2>
+
+      <p>Un cronograma BI no es un Gantt corporativo de 200 actividades. Es un documento ligero que sirve para cuatro cosas y solo cuatro: (a) decirle al sponsor cuándo verá resultados, (b) decirle al equipo qué viene esta semana, (c) decirle al jefe en qué hito estás, (d) decirle al auditor en qué fechas se decidió qué. <strong>Si tu cronograma sirve para algo más, está sobrediseñado.</strong></p>
+
+      <div class="warn">
+        <div class="callout-title">La trampa de Microsoft Project</div>
+        <p>Microsoft Project es excelente para proyectos de construcción civil. Es excesivo para BI. Su curva de aprendizaje y el tiempo de mantenimiento terminan costando más que el valor que aporta. Si tu organización ya lo usa por estándar corporativo, mantén un Gantt ligero en Excel para tu equipo y exporta los hitos a Project para reportar arriba. <em>Optimizar para Project en lugar de para tu proyecto es un error frecuente.</em></p>
+      </div>
+
+      <h3 class="subsection">La regla del cronograma de 5 columnas</h3>
+      <p>Un cronograma BI ligero tiene exactamente cinco columnas. Más columnas no agregan valor y multiplican el costo de mantenimiento.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:15%">Columna</th><th style="width:40%">Contenido</th><th>Ejemplo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>#</strong></td><td>Identificador secuencial</td><td>1, 2, 3...</td></tr>
+            <tr><td><strong>Actividad</strong></td><td>Verbo + objeto + entregable</td><td>Diseñar modelo dimensional → diagrama .pdf</td></tr>
+            <tr><td><strong>Responsable</strong></td><td>Una sola persona (R en RACI)</td><td>PO BI · Data Steward · etc.</td></tr>
+            <tr><td><strong>Fechas</strong></td><td>Semana o fecha específica</td><td>Sem 32 – Sem 33</td></tr>
+            <tr><td><strong>Estado</strong></td><td>Pendiente · En curso · Bloqueado · Hecho</td><td>🟡 En curso · 🔴 Bloqueado</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Existen dos formatos eficaces para BI Analyst Semi-Senior, y la elección depende del tamaño y duración del proyecto:</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:25%">Criterio</th><th style="width:37%">Gantt ligero (Excel/Sheets)</th><th>Kanban con fechas (Notion/Trello)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Duración óptima</strong></td><td>8–20 semanas</td><td>Continuo, ágil</td></tr>
+            <tr><td><strong># actividades</strong></td><td>15–40</td><td>30–100+</td></tr>
+            <tr><td><strong>Dependencias</strong></td><td>Importantes (ruta crítica)</td><td>Mínimas o ninguna</td></tr>
+            <tr><td><strong>Audiencia</strong></td><td>Sponsor, comité</td><td>Equipo, día a día</td></tr>
+            <tr><td><strong>Costo de mantenimiento</strong></td><td>30 min/semana</td><td>15 min/día (continuo)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ───── EJERCICIO 2: CRONOGRAMA EDITABLE ───── -->
+    <section id="cronograma-ej" class="section">
+      <div class="exercise">
+        <div class="exercise-num">Ejercicio práctico 2 · 15 min</div>
+        <h3 class="exercise-title">Construye el cronograma de las primeras 8 semanas de Brillaq</h3>
+        <div class="exercise-instructions">
+          <strong>Instrucciones:</strong> Edita las celdas del cronograma con las actividades reales del proyecto Brillaq de los próximos 2 meses. Marca el estado con el selector. <strong>Regla:</strong> mínimo 6 actividades, ninguna actividad con más de 2 semanas de duración, todas con responsable nombrado. <em>Al terminar puedes exportar el cronograma como CSV para llevarlo a Excel.</em>
+        </div>
+
+        <div class="cronograma">
+          <div class="cronograma-toolbar">
+            <span class="cronograma-meta">Cronograma · Dashboard de margen por canal · Brillaq Cosmetics</span>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-ghost" onclick="addCronoRow()">+ Agregar fila</button>
+              <button class="btn btn-secondary" onclick="exportCrono()">Exportar CSV</button>
+            </div>
+          </div>
+          <table class="cronograma-table">
+            <thead>
+              <tr>
+                <th style="width: 5%">#</th>
+                <th style="width: 38%">Actividad → entregable</th>
+                <th style="width: 18%">Responsable</th>
+                <th style="width: 18%">Fechas</th>
+                <th style="width: 16%">Estado</th>
+                <th style="width: 5%"></th>
+              </tr>
+            </thead>
+            <tbody id="crono-body">
+              <!-- Filas se inyectan vía JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="feedback-box info" id="crono-feedback"></div>
+      </div>
+    </section>
+
+    <!-- ───── BITÁCORA ADR ───── -->
+    <section id="adr" class="section">
+      <div class="section-eyebrow">2.1.6</div>
+      <h2 class="section-title">La bitácora de decisiones (ADR ligero)</h2>
+
+      <p>Una bitácora de decisiones — Architecture Decision Records o ADR — es el documento más subvalorado del repertorio BI. Su propósito es simple: <strong>registrar cada decisión importante del proyecto con su contexto, alternativas consideradas y razón de elección</strong>. La mayoría de los proyectos BI mueren no por mala ejecución, sino porque seis meses después nadie recuerda por qué se decidió X y no Y. La bitácora es la memoria externa del proyecto.</p>
+
+      <div class="concept">
+        <div class="callout-title">Estructura de un ADR ligero · 6 campos</div>
+        <p><strong>(1) ID y título.</strong> «ADR-007: Adoptar Power BI como herramienta principal en lugar de Tableau».</p>
+        <p><strong>(2) Fecha y autor.</strong> «2026-08-15 · PO BI».</p>
+        <p><strong>(3) Contexto.</strong> Qué situación obligó a decidir. Una a tres frases.</p>
+        <p><strong>(4) Alternativas consideradas.</strong> Mínimo dos opciones evaluadas con criterios objetivos.</p>
+        <p><strong>(5) Decisión.</strong> Qué se eligió y por qué (la razón principal en una frase).</p>
+        <p><strong>(6) Consecuencias.</strong> Qué se gana, qué se pierde, qué se posterga.</p>
+      </div>
+
+      <div class="note">
+        <div class="callout-title">Cuándo se merece una entrada en la bitácora</div>
+        <p>No toda decisión necesita un ADR. La regla práctica: <strong>si esta decisión afectará el proyecto en seis meses o si un auditor podría cuestionarla, va a la bitácora</strong>. Decisiones cosméticas (color de un gráfico, nombre de una columna) no son ADRs; decisiones estructurales (qué herramienta, qué modelo, qué nivel de granularidad, qué política de actualización) sí lo son. Para un proyecto BI típico de 12 semanas, esperarías entre 8 y 15 ADRs.</p>
+      </div>
+
+      <h3 class="subsection">Prompt 2.1.B — Generador de ADR con Claude</h3>
+
+      <div class="prompt-box">
+        <div class="prompt-title">
+          <span>Prompt 2.1.B · Generador de ADR estructurado</span>
+          <button class="prompt-copy-btn" data-target="prompt-adr">Copiar</button>
+        </div>
+        <div class="prompt-body" id="prompt-adr"><span class="prompt-label">ROL:</span> Eres un BI Analyst Semi-Senior documentando una decisión técnica del proyecto. Necesito que produzcas un ADR (Architecture Decision Record) ligero, formato Markdown, máximo 1 página.
+
+<span class="prompt-label">CONTEXTO DE LA DECISIÓN:</span> [Aquí pegas la situación. Ejemplo: «Necesitamos decidir si construir el dashboard de margen por canal de Brillaq con Power BI Premium o con Power BI Pro. Premium cuesta USD 4,995/mes por capacidad, Pro cuesta USD 10/usuario/mes con 15 usuarios = USD 150/mes. La diferencia es 33x.»]
+
+<span class="prompt-label">ALTERNATIVAS A EVALUAR:</span> [Lista las opciones. Mínimo 2. Ejemplo: «Opción A: Power BI Pro · Opción B: Power BI Premium · Opción C: Postponer hasta MS Fabric en Q2 2027»]
+
+<span class="prompt-label">CRITERIOS DE DECISIÓN:</span> [Criterios clave. Ejemplo: «Costo TCO 12 meses · Compatibilidad con flujo actual · Capacidad de escalar a más áreas en 6 meses»]
+
+<span class="prompt-label">ESTRUCTURA DEL OUTPUT:</span> Devuelve el ADR con los seis campos estándar: (1) ID y título; (2) Fecha y autor; (3) Contexto; (4) Alternativas con criterios objetivos en tabla; (5) Decisión con razón principal; (6) Consecuencias (qué gana, qué pierde, qué posterga).
+
+<span class="prompt-label">REGLAS:</span> No inventes datos. Si te falta información clave, declara la falta explícitamente. Ejemplo: «[Pendiente confirmar con CFO: presupuesto disponible]».</div>
+      </div>
+    </section>
+
+    <!-- ───── EJERCICIO 3: ADR BUILDER INTERACTIVO ───── -->
+    <section id="adr-ej" class="section">
+      <div class="exercise">
+        <div class="exercise-num">Ejercicio práctico 3 · 20 min</div>
+        <h3 class="exercise-title">Construye un ADR estructurado para Brillaq</h3>
+        <div class="exercise-instructions">
+          <strong>Instrucciones:</strong> Imagina que estás decidiendo entre <em>Power BI Pro</em> y <em>Power BI Premium</em> para implementar el dashboard de Brillaq. Llena los 6 campos del ADR. Al presionar <strong>«Generar ADR»</strong> verás cómo queda el documento final formateado en Markdown listo para guardar en tu repositorio. Cada campo tiene su sugerencia.
+        </div>
+
+        <div class="adr-builder">
+          <div class="adr-builder-fields">
+            <div class="adr-field adr-field-full">
+              <label>1 · ID y título del ADR</label>
+              <input type="text" id="adr-title" placeholder="ADR-007: Adoptar Power BI Pro en lugar de Premium para piloto Brillaq Q4" />
+            </div>
+            <div class="adr-field">
+              <label>2 · Fecha</label>
+              <input type="text" id="adr-date" placeholder="2026-08-15" />
+            </div>
+            <div class="adr-field">
+              <label>2 · Autor (cargo)</label>
+              <input type="text" id="adr-author" placeholder="PO BI · Brillaq Cosmetics" />
+            </div>
+            <div class="adr-field adr-field-full">
+              <label>3 · Contexto (1–3 frases)</label>
+              <textarea id="adr-context" rows="3" placeholder="Necesitamos decidir la licencia de Power BI para el piloto del dashboard de margen Q4. La diferencia de costo entre Pro y Premium es 33x para nuestro tamaño actual (15 usuarios)."></textarea>
+            </div>
+            <div class="adr-field adr-field-full">
+              <label>4 · Alternativas consideradas (mínimo 2)</label>
+              <textarea id="adr-alternatives" rows="3" placeholder="A) Power BI Pro: USD 150/mes, 15 usuarios. B) Power BI Premium por capacidad: USD 4,995/mes, sin límite usuarios. C) Postponer hasta MS Fabric Q2 2027."></textarea>
+            </div>
+            <div class="adr-field adr-field-full">
+              <label>5 · Decisión y razón principal (1 frase)</label>
+              <textarea id="adr-decision" rows="2" placeholder="Adoptamos Power BI Pro porque cubre el alcance del piloto (15 usuarios) con 1/33 del costo, manteniendo la opción de migrar a Premium cuando crucemos los 60 usuarios."></textarea>
+            </div>
+            <div class="adr-field adr-field-full">
+              <label>6 · Consecuencias (qué gana / qué pierde / qué posterga)</label>
+              <textarea id="adr-consequences" rows="3" placeholder="Gana: presupuesto. Pierde: capacidades de capacidad dedicada y deployment pipelines. Posterga: decisión sobre Fabric a Q2 2027 cuando la organización tenga más madurez."></textarea>
+            </div>
+          </div>
+
+          <div class="exercise-actions">
+            <button class="btn btn-primary" onclick="buildADR()">Generar ADR</button>
+            <button class="btn btn-secondary" onclick="copyADR()" id="adr-copy-btn" style="display:none;">Copiar Markdown</button>
+            <button class="btn btn-ghost" onclick="loadADRExample()">Cargar ejemplo</button>
+            <button class="btn btn-ghost" onclick="clearADR()">Limpiar</button>
+          </div>
+
+          <div class="adr-preview" id="adr-preview">
+            <div class="adr-preview-title">Vista previa · Markdown</div>
+            <div id="adr-preview-content"></div>
+          </div>
+
+          <div class="feedback-box info" id="adr-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───── NOTA METODOLÓGICA ───── -->
+    <section id="nota-metodologica" class="section">
+      <div class="section-eyebrow">2.1.7</div>
+      <h2 class="section-title">La nota metodológica · los 7 elementos de transparencia</h2>
+
+      <p>Aquí enlazas con lo que aprendiste en el <strong>Módulo 4 Unidad 1</strong> (Subtema 1.3 — Periodismo de datos y transparencia). La nota metodológica acompaña a todo dashboard productivo y cuenta los siete elementos que ProPublica y FiveThirtyEight establecieron como estándar:</p>
+
+      <ol style="margin-left:32px;">
+        <li><strong>Fuente</strong> de los datos.</li>
+        <li><strong>Fecha y hora</strong> de corte.</li>
+        <li><strong>Definición operativa</strong> de cada métrica.</li>
+        <li><strong>Supuestos</strong> asumidos.</li>
+        <li><strong>Tratamiento de exclusiones.</strong></li>
+        <li><strong>Limitaciones</strong> reconocidas.</li>
+        <li><strong>Versión, autor y contacto.</strong></li>
+      </ol>
+
+      <p>La diferencia entre un dashboard «informal» y uno «profesional» es la presencia de esta nota. <strong>No es opcional.</strong> Es lo que permite a un auditor o a un nuevo analista entender en cinco minutos qué está viendo sin tener que reconstruirlo desde cero. La IA es excelente generando esta nota a partir del modelo de datos y los hechos del proyecto, pero requiere que tú firmes cada elemento con verificación personal.</p>
+
+      <div class="error">
+        <div class="callout-title">El error más caro en notas metodológicas</div>
+        <p>Es el <strong>supuesto no declarado</strong>. Un dashboard que muestra margen bruto del 42% sin declarar que excluye un canal experimental, por ejemplo, parece un dato pero es una opinión. La IA tiende a generar notas que omiten los supuestos no obvios. Tu rol es agregarlos antes de firmar. <em>Una regla práctica: si tu jefe te preguntara «¿esto incluye o excluye X?», la respuesta debe estar en la nota metodológica.</em></p>
+      </div>
+    </section>
+
+    <!-- ───── MANUAL FUNCIONAL ───── -->
+    <section id="manual-funcional" class="section">
+      <div class="section-eyebrow">2.1.8</div>
+      <h2 class="section-title">El manual funcional del dashboard</h2>
+
+      <p>Este es el artefacto más subvalorado y el de mayor retorno cuando se hace bien. Un manual funcional de 1–2 páginas explica al usuario no técnico cuatro cosas: qué pregunta responde este dashboard, cómo navegarlo, qué decisiones soporta y a quién contactar si algo se ve raro.</p>
+
+      <div class="bignum" style="background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-dk) 100%); border-left-color: var(--accent);">
+        <div class="bignum-label" style="color: var(--accent);">Dato de adopción</div>
+        <div class="bignum-value">40% → 75%</div>
+        <div class="bignum-context">Sin manual funcional, la adopción promedio de dashboards en empresas medianas mexicanas es 40%. Con manual funcional, sube a 75%.<br/>— Forrester México 2024</div>
+      </div>
+
+      <div class="concept">
+        <div class="callout-title">Estructura del manual funcional · 4 secciones</div>
+        <p><strong>(1) ¿Qué pregunta responde este dashboard?</strong> Una frase. Ejemplo: «¿Cuál es el margen bruto consolidado y por canal de Brillaq en el último trimestre cerrado?»</p>
+        <p><strong>(2) ¿Cómo se lee?</strong> Captura del dashboard con anotaciones: «Aquí ves el KPI consolidado. Aquí los tres canales en comparativo. Aquí la tendencia trimestral.»</p>
+        <p><strong>(3) ¿Qué decisiones soporta?</strong> Tres a cinco preguntas de negocio que este dashboard ayuda a responder.</p>
+        <p><strong>(4) Soporte y actualizaciones.</strong> Frecuencia de refresco. Contacto responsable. Política de incidencias.</p>
+      </div>
+    </section>
+
+    <!-- ───── ERRORES COMUNES ───── -->
+    <section id="errores" class="section">
+      <div class="section-eyebrow">2.1.9</div>
+      <h2 class="section-title">Errores comunes en documentación BI</h2>
+
+      <div class="error">
+        <div class="callout-title">Documentar al final del proyecto</div>
+        <p>Para entonces ya nadie recuerda el porqué de las decisiones. La documentación debe escribirse durante la ejecución, no al cierre. <em>Regla práctica: cada viernes, 30 minutos para actualizar bitácora y cronograma.</em></p>
+      </div>
+
+      <div class="error">
+        <div class="callout-title">Documentar para uno mismo</div>
+        <p>La documentación tiene cuatro audiencias (técnica, funcional, gobernanza, próximo responsable). Si solo escribes para ti, las otras tres no la usan. Cada documento debe declarar explícitamente a quién va dirigido en su primera línea.</p>
+      </div>
+
+      <div class="error">
+        <div class="callout-title">Confundir cantidad con calidad</div>
+        <p>Un documento de 30 páginas es a menudo peor que uno de 2 páginas. Lo que se mide es: <em>«¿puede un usuario externo entender el contexto y operar sin preguntar?»</em>. Si la respuesta es sí, la documentación está bien dimensionada.</p>
+      </div>
+
+      <div class="error">
+        <div class="callout-title">Firmar documentación generada por IA sin revisar</div>
+        <p>La IA escribe; tú firmas. Si firmas algo sin leerlo y la documentación tiene un error, la responsabilidad profesional es tuya, no de la IA. <strong>Pasaje obligatorio: leer cada documento generado antes de subirlo al repositorio.</strong></p>
+      </div>
+
+      <div class="error">
+        <div class="callout-title">Documentación huérfana en el correo</div>
+        <p>Las decisiones que viven en hilos de correo o de Slack/Teams desaparecen al cabo de meses. <strong>Toda decisión importante debe migrar al documento canónico (ADR, bitácora) dentro de las 48 horas.</strong> El correo es un canal, no un repositorio.</p>
+      </div>
+    </section>
+
+    <!-- ───── SÍNTESIS ───── -->
+    <section id="sintesis" class="section">
+      <div class="section-eyebrow">2.1.10</div>
+      <h2 class="section-title">Síntesis del subtema 2.1</h2>
+
+      <p>Un analista BI Semi-Senior maduro documenta su proyecto en tres capas (técnica, funcional, gobernanza), produce siete artefactos mínimos durante la ejecución (no al cierre), usa Claude/Copilot con prompts estructurados como acelerador y revisa antes de firmar. El cronograma vive en formato ligero de cinco columnas; las decisiones importantes viven en una bitácora ADR de seis campos; las hipótesis y los supuestos viven en la nota metodológica de siete elementos. <strong>Esta disciplina convierte tu proyecto en uno que sobrevive a tu salida, a una auditoría y a un cambio de sponsor.</strong></p>
+
+      <div class="callout">
+        <div class="callout-title">La promesa del subtema</div>
+        <p>Si aplicas los siete artefactos, los dos prompts y los criterios de auditor en tu próximo proyecto BI real, tu documentación estará en el percentil 95 superior de las empresas medianas mexicanas. Esa es la base que diferencia al BI Analyst Senior del BI Junior — y en términos salariales, la diferencia es de <strong>USD 8,000 a USD 20,000 anuales</strong> en el mercado mexicano 2026 (PayScale, OCC).</p>
+      </div>
+    </section>
+
+  </article>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FOOTER INSTITUCIONAL
+     ═══════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-row">
+          <img class="footer-logo" id="footer-logo" alt="IEFPI" />
+          <div class="footer-brand-text">
+            <span class="footer-brand-name">IEFPI · Grupo Avance</span>
+            <span class="footer-brand-tag">Instituto en Educación y Formación Profesional Integral</span>
+          </div>
+        </div>
+        <p class="footer-desc">Esta guía interactiva forma parte del Diplomado 023-26 en Storytelling y Visualización de Datos con IA y Power BI. Recurso producido bajo identidad institucional IEFPI.</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Diplomado</h4>
+        <ul>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Inscríbete a la 2ª gen</a></li>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Calendario académico</a></li>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Plan de estudios</a></li>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">Claustro docente</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">www.iefpi.com.mx</a></li>
+          <li>WhatsApp: 55 31 19 83 55</li>
+          <li>Tel: 55 90 39 28 15</li>
+          <li>Torrente 62, Álvaro Obregón, CDMX</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        Recurso instruccional · Módulo 5 · Unidad 2 · Subtema 2.1<br/>
+        Docente titular: Mtro. José Luis Flores Compadre · Semana 15 · 27 agosto 2026
+      </div>
+      <div>
+        Diplomado 023-26 · 2ª Generación 2026<br/>
+        © Instituto en Educación y Formación Profesional Integral · <a href="https://www.iefpi.com.mx" target="_blank" rel="noopener">iefpi.com.mx</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     LOGO IEFPI (base64 embebido como data URI)
+     y JS de la guía
+     ═══════════════════════════════════════════════════════════════ -->
+<script>
+// ─── LOGO IEFPI EMBEBIDO ─────────────────────────────────────
+const IEFPI_LOGO = "data:image/jpeg;base64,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";
+document.getElementById('topbar-logo').src = IEFPI_LOGO;
+document.getElementById('footer-logo').src = IEFPI_LOGO;
+
+// ─── SIDENAV: active link on scroll ──────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.sidenav-list a');
+const observerOpts = { rootMargin: '-25% 0px -65% 0px', threshold: 0 };
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const id = entry.target.id;
+      const link = document.querySelector(`.sidenav-list a[href="#${id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, observerOpts);
+sections.forEach(s => observer.observe(s));
+
+// ─── PROMPT COPY BUTTONS ─────────────────────────────────────
+document.querySelectorAll('.prompt-copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const targetId = btn.dataset.target;
+    const text = document.getElementById(targetId).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✓ Copiado';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copiar';
+        btn.classList.remove('copied');
+      }, 2200);
+    }).catch(() => {
+      btn.textContent = 'Selecciona y copia manualmente';
+    });
+  });
+});
+
+// ─── CHECKLIST ANATOMÍA DEL PROMPT ───────────────────────────
+const anatomiaChecks = document.querySelectorAll('.anatomia-check');
+const anatomiaFill = document.getElementById('anatomia-fill');
+const anatomiaCount = document.getElementById('anatomia-count');
+
+anatomiaChecks.forEach(cb => {
+  cb.addEventListener('change', () => {
+    const checked = document.querySelectorAll('.anatomia-check:checked').length;
+    const total = anatomiaChecks.length;
+    anatomiaFill.style.width = `${(checked / total) * 100}%`;
+    anatomiaCount.textContent = `${checked} / ${total}`;
+    cb.parentElement.classList.toggle('checked', cb.checked);
+  });
+});
+
+// ─── EJERCICIO 1: AUDITAR CHARTER ────────────────────────────
+function auditCharter() {
+  const text = document.getElementById('charter-output').value.trim();
+  const fb = document.getElementById('charter-feedback');
+  fb.className = 'feedback-box show';
+
+  if (text.length < 80) {
+    fb.classList.add('warning');
+    fb.innerHTML = '<strong>Falta el Charter.</strong> Pega el output completo que generó Claude o Copilot a partir del Prompt 2.1.A en el cuadro de arriba.';
+    return;
+  }
+
+  // Heurísticas de auditoría (palabras clave esperables)
+  const checks = [
+    { kw: ['propósito', 'objetivo', 'meta'], label: '(1) Sección de Propósito y resultados esperados' },
+    { kw: ['alcance', 'incluye', 'dentro', 'fuera'], label: '(2) Sección de Alcance dentro/fuera' },
+    { kw: ['stakeholder', 'sponsor', 'po', 'raci', 'rol'], label: '(3) Sección de Stakeholders y roles RACI' },
+    { kw: ['cronograma', 'hito', 'semana', 'fase', 'mes'], label: '(4) Cronograma con hitos' },
+    { kw: ['supuesto', 'asumimos', 'riesgo'], label: '(5) Supuestos y riesgos iniciales' },
+    { kw: ['brillaq'], label: 'Contexto Brillaq presente' },
+    { kw: ['marketplace', '5.4', '184'], label: 'Cifras del contexto presentes' },
+  ];
+
+  const lowerText = text.toLowerCase();
+  const passed = [];
+  const failed = [];
+
+  checks.forEach(check => {
+    const found = check.kw.some(k => lowerText.includes(k));
+    if (found) passed.push(check.label);
+    else failed.push(check.label);
+  });
+
+  const wordCount = text.split(/\s+/).length;
+  const lengthOK = wordCount >= 200 && wordCount <= 700;
+  const passedCount = passed.length;
+  const totalCount = checks.length;
+
+  let resultClass, resultMsg;
+  if (passedCount >= 6 && lengthOK) {
+    resultClass = 'success';
+    resultMsg = `<strong>✓ Charter sólido (${passedCount}/${totalCount} criterios + longitud adecuada).</strong> El documento cumple con los cinco elementos del Charter y mantiene el contexto Brillaq. Listo para firmar.`;
+  } else if (passedCount >= 4) {
+    resultClass = 'info';
+    resultMsg = `<strong>Charter aceptable con áreas de mejora (${passedCount}/${totalCount} criterios).</strong> Revisa los elementos faltantes antes de firmar.`;
+  } else {
+    resultClass = 'warning';
+    resultMsg = `<strong>Charter incompleto (${passedCount}/${totalCount} criterios).</strong> Vuelve al Prompt 2.1.A y verifica que pegaste el output completo.`;
+  }
+
+  let detail = '<ul style="margin-top:10px; margin-left: 18px;">';
+  passed.forEach(p => { detail += `<li style="color: var(--green-deep);">✓ ${p}</li>`; });
+  failed.forEach(f => { detail += `<li style="color: var(--red-dk);">✗ ${f} <em>(no detectado)</em></li>`; });
+  detail += `<li style="color: ${lengthOK ? 'var(--green-deep)' : 'var(--amber-deep)'};">${lengthOK ? '✓' : '✗'} Longitud: ${wordCount} palabras ${lengthOK ? '(rango óptimo 200–700)' : '(fuera del rango óptimo 200–700)'}</li>`;
+  detail += '</ul>';
+
+  fb.classList.add(resultClass);
+  fb.innerHTML = resultMsg + detail;
+}
+
+function clearCharter() {
+  document.getElementById('charter-output').value = '';
+  document.getElementById('charter-feedback').className = 'feedback-box';
+}
+
+// ─── EJERCICIO 2: CRONOGRAMA EDITABLE ────────────────────────
+const cronoSeed = [
+  { id: 1, actividad: "Diseñar modelo dimensional → diagrama .pdf", responsable: "Data Steward", fechas: "Sem 32 – Sem 33", estado: "Hecho" },
+  { id: 2, actividad: "Conectar fuentes ERP → flujo Power Query", responsable: "BI Developer", fechas: "Sem 33 – Sem 34", estado: "En curso" },
+  { id: 3, actividad: "Construir medidas DAX margen → 10 medidas validadas", responsable: "BI Developer", fechas: "Sem 34", estado: "En curso" },
+  { id: 4, actividad: "Diseñar layout dashboard → mockup Figma aprobado", responsable: "PO BI", fechas: "Sem 34 – Sem 35", estado: "Pendiente" },
+  { id: 5, actividad: "Aprobar definición de \"margen contributivo\" → ADR firmado", responsable: "Sponsor", fechas: "Sem 35", estado: "Bloqueado" },
+  { id: 6, actividad: "Testing con usuarios piloto Comité → 5 sesiones grabadas", responsable: "PO BI", fechas: "Sem 36 – Sem 37", estado: "Pendiente" },
+];
+
+function renderCrono() {
+  const tbody = document.getElementById('crono-body');
+  tbody.innerHTML = '';
+  cronoSeed.forEach((row, idx) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>${idx + 1}</strong></td>
+      <td><input type="text" value="${escapeHtml(row.actividad)}" data-field="actividad" data-idx="${idx}" /></td>
+      <td><input type="text" value="${escapeHtml(row.responsable)}" data-field="responsable" data-idx="${idx}" /></td>
+      <td><input type="text" value="${escapeHtml(row.fechas)}" data-field="fechas" data-idx="${idx}" /></td>
+      <td>
+        <select data-field="estado" data-idx="${idx}">
+          <option ${row.estado === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
+          <option ${row.estado === 'En curso' ? 'selected' : ''}>En curso</option>
+          <option ${row.estado === 'Bloqueado' ? 'selected' : ''}>Bloqueado</option>
+          <option ${row.estado === 'Hecho' ? 'selected' : ''}>Hecho</option>
+        </select>
+      </td>
+      <td><button class="icon-btn" onclick="removeRow(${idx})" title="Eliminar fila">✕</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  // Bindear cambios
+  tbody.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('input', (e) => {
+      const idx = parseInt(e.target.dataset.idx);
+      const field = e.target.dataset.field;
+      cronoSeed[idx][field] = e.target.value;
+    });
+  });
+}
+
+function addCronoRow() {
+  cronoSeed.push({
+    id: cronoSeed.length + 1,
+    actividad: "",
+    responsable: "",
+    fechas: "",
+    estado: "Pendiente",
+  });
+  renderCrono();
+}
+
+function removeRow(idx) {
+  cronoSeed.splice(idx, 1);
+  renderCrono();
+}
+
+function exportCrono() {
+  const fb = document.getElementById('crono-feedback');
+  // Validaciones
+  const issues = [];
+  if (cronoSeed.length < 6) issues.push(`Solo tienes ${cronoSeed.length} actividades; el ejercicio pide mínimo 6.`);
+  const sinResponsable = cronoSeed.filter(r => !r.responsable.trim()).length;
+  if (sinResponsable > 0) issues.push(`${sinResponsable} actividad(es) sin responsable nombrado.`);
+  const sinActividad = cronoSeed.filter(r => !r.actividad.trim()).length;
+  if (sinActividad > 0) issues.push(`${sinActividad} fila(s) sin actividad descrita.`);
+
+  fb.className = 'feedback-box show';
+
+  if (issues.length > 0) {
+    fb.classList.add('warning');
+    fb.innerHTML = `<strong>Antes de exportar, corrige:</strong><ul style="margin-top:8px; margin-left: 20px;">${issues.map(i => `<li>${i}</li>`).join('')}</ul>`;
+    return;
+  }
+
+  // Exportar CSV
+  const headers = ["#", "Actividad", "Responsable", "Fechas", "Estado"];
+  const rows = cronoSeed.map((r, i) => [i + 1, r.actividad, r.responsable, r.fechas, r.estado]);
+  const csv = [headers, ...rows].map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `cronograma_brillaq_${new Date().toISOString().slice(0,10)}.csv`;
+  link.click();
+
+  fb.classList.add('success');
+  fb.innerHTML = `<strong>✓ Cronograma exportado.</strong> Descargaste <code>cronograma_brillaq_${new Date().toISOString().slice(0,10)}.csv</code>. Ábrelo en Excel o Google Sheets y guárdalo en la carpeta raíz de tu proyecto BI.`;
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+renderCrono();
+
+// ─── EJERCICIO 3: ADR BUILDER ───────────────────────────────
+function buildADR() {
+  const title = document.getElementById('adr-title').value.trim();
+  const date = document.getElementById('adr-date').value.trim();
+  const author = document.getElementById('adr-author').value.trim();
+  const context = document.getElementById('adr-context').value.trim();
+  const alternatives = document.getElementById('adr-alternatives').value.trim();
+  const decision = document.getElementById('adr-decision').value.trim();
+  const consequences = document.getElementById('adr-consequences').value.trim();
+
+  const fb = document.getElementById('adr-feedback');
+  fb.className = 'feedback-box show';
+
+  // Validación
+  const missing = [];
+  if (!title) missing.push("(1) ID y título");
+  if (!date || !author) missing.push("(2) Fecha y autor");
+  if (!context) missing.push("(3) Contexto");
+  if (!alternatives) missing.push("(4) Alternativas");
+  if (!decision) missing.push("(5) Decisión");
+  if (!consequences) missing.push("(6) Consecuencias");
+
+  if (missing.length > 0) {
+    fb.classList.add('warning');
+    fb.innerHTML = `<strong>Faltan campos:</strong> ${missing.join(', ')}. Un ADR sin estos campos no es un ADR — es una nota informal.`;
+    return;
+  }
+
+  // Construir Markdown
+  const md = `# ${title}
+
+**Fecha:** ${date}  |  **Autor:** ${author}
+
+---
+
+## 1. Contexto
+
+${context}
+
+## 2. Alternativas consideradas
+
+${alternatives}
+
+## 3. Decisión
+
+${decision}
+
+## 4. Consecuencias
+
+${consequences}
+
+---
+
+_ADR generado con la guía interactiva del Subtema 2.1 · Diplomado 023-26 · IEFPI_`;
+
+  const preview = document.getElementById('adr-preview');
+  const previewContent = document.getElementById('adr-preview-content');
+  previewContent.textContent = md;
+  preview.classList.add('show');
+  preview.dataset.markdown = md;
+
+  document.getElementById('adr-copy-btn').style.display = 'inline-block';
+
+  // Calidad heurística
+  const contextOK = context.length >= 30 && context.length <= 400;
+  const altOK = (alternatives.match(/\b[A-D]\)|\bopción\b/gi) || []).length >= 2;
+  const decisionOK = decision.length >= 20 && decision.length <= 250;
+  const consOK = /\b(gana|pierde|posterga)\b/i.test(consequences);
+
+  const score = [contextOK, altOK, decisionOK, consOK].filter(Boolean).length;
+
+  fb.className = 'feedback-box show';
+  if (score === 4) {
+    fb.classList.add('success');
+    fb.innerHTML = `<strong>✓ ADR completo y bien estructurado.</strong> Calidad ${score}/4. Listo para guardar en tu repositorio como <code>${title.split(':')[0]}.md</code>.`;
+  } else if (score >= 2) {
+    fb.classList.add('info');
+    let issues = [];
+    if (!contextOK) issues.push("contexto fuera de rango ideal (30–400 caracteres)");
+    if (!altOK) issues.push("menos de 2 alternativas claramente identificadas (usa A), B), C) u Opción 1, Opción 2)");
+    if (!decisionOK) issues.push("decisión fuera de rango ideal (20–250 caracteres)");
+    if (!consOK) issues.push("consecuencias sin mencionar gana/pierde/posterga");
+    fb.innerHTML = `<strong>ADR aceptable con áreas de mejora (calidad ${score}/4).</strong> Revisa: ${issues.join('; ')}.`;
+  } else {
+    fb.classList.add('warning');
+    fb.innerHTML = `<strong>ADR muy básico (calidad ${score}/4).</strong> Revisa el ejemplo precargado para entender la profundidad esperada.`;
+  }
+}
+
+function copyADR() {
+  const md = document.getElementById('adr-preview').dataset.markdown;
+  navigator.clipboard.writeText(md).then(() => {
+    const btn = document.getElementById('adr-copy-btn');
+    const original = btn.textContent;
+    btn.textContent = '✓ Markdown copiado';
+    setTimeout(() => { btn.textContent = original; }, 2000);
+  });
+}
+
+function loadADRExample() {
+  document.getElementById('adr-title').value = "ADR-007: Adoptar Power BI Pro en lugar de Premium para piloto Brillaq Q4 2026";
+  document.getElementById('adr-date').value = "2026-08-15";
+  document.getElementById('adr-author').value = "PO BI · Brillaq Cosmetics";
+  document.getElementById('adr-context').value = "Necesitamos decidir la licencia de Power BI para el piloto del dashboard de margen por canal Q4 2026. El equipo objetivo es de 15 usuarios del Comité Directivo. La diferencia de costo entre Pro y Premium es de aproximadamente 33x para nuestro tamaño actual.";
+  document.getElementById('adr-alternatives').value = "A) Power BI Pro: USD 10/usuario/mes × 15 usuarios = USD 150/mes. B) Power BI Premium por capacidad: USD 4,995/mes sin límite de usuarios. C) Postponer la decisión hasta evaluación de Microsoft Fabric en Q2 2027.";
+  document.getElementById('adr-decision').value = "Adoptamos Power BI Pro porque cubre el alcance del piloto (15 usuarios) con 1/33 del costo, manteniendo la opción de migrar a Premium cuando crucemos los 60 usuarios o requiramos capacidades específicas de capacidad dedicada.";
+  document.getElementById('adr-consequences').value = "Gana: USD 4,845/mes de presupuesto disponible para otros componentes del proyecto BI. Pierde: capacidades de capacidad dedicada, deployment pipelines avanzados y AutoML embebido. Posterga: evaluación de Microsoft Fabric a Q2 2027 cuando la organización tenga más madurez de datos.";
+}
+
+function clearADR() {
+  ['adr-title', 'adr-date', 'adr-author', 'adr-context', 'adr-alternatives', 'adr-decision', 'adr-consequences'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('adr-preview').classList.remove('show');
+  document.getElementById('adr-feedback').className = 'feedback-box';
+  document.getElementById('adr-copy-btn').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
